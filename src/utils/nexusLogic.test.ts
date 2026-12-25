@@ -12,6 +12,9 @@ import {
   patternsMatch,
   filterMarketApps,
   filterMarketByDeveloper,
+  countUnreadEmails,
+  getVisibleInboxThreads,
+  formatEmailReplySubject,
 } from './nexusLogic';
 
 test('calculateParallaxOffset maps 5 home screens smoothly across Grass 960x800 wallpaper', () => {
@@ -35,6 +38,16 @@ test('calculateParallaxOffset clamps out-of-range offsets safely', () => {
   assert.equal(below.translateX, 0);
   assert.equal(above.progress, 1);
   assert.equal(above.translateX, -above.maxScroll);
+});
+
+test('calculateParallaxOffset zooms portrait video wallpaper for generous horizontal parallax', () => {
+  const unzoomed = calculateParallaxOffset(4, 5, 375, 623, 450, 636, 1);
+  const zoomed = calculateParallaxOffset(4, 5, 375, 623, 450, 636, 1.55);
+
+  assert.ok(zoomed.maxScroll > unzoomed.maxScroll * 3);
+  assert.ok(zoomed.translateY < 0);
+  assert.equal(zoomed.translateX, -zoomed.maxScroll);
+  assert.ok(zoomed.viewportFraction < 0.65);
 });
 
 test('resolveSwipeTarget respects swipe threshold and screen bounds', () => {
@@ -133,4 +146,22 @@ test('filterMarketApps searches across localized name, developer, and descriptio
   );
   assert.deepEqual(filterMarketApps(catalog, 'orbit hopper', 'es'), []);
 });
+
+test('email helpers count unread threads, exclude archived, and format reply subjects', () => {
+  const threads = [
+    { id: '1', unread: true, archived: false },
+    { id: '2', unread: true, archived: true },
+    { id: '3', unread: false, archived: false },
+  ];
+  assert.equal(countUnreadEmails(threads), 1);
+  assert.deepEqual(
+    getVisibleInboxThreads(threads).map((t) => t.id),
+    ['1', '3']
+  );
+  assert.equal(formatEmailReplySubject('Welcome', 'reply'), 'Re: Welcome');
+  assert.equal(formatEmailReplySubject('Re: Welcome', 'replyAll'), 'Re: Welcome');
+  assert.equal(formatEmailReplySubject('Slides', 'forward'), 'Fwd: Slides');
+  assert.equal(formatEmailReplySubject('Fwd: Slides', 'forward'), 'Fwd: Slides');
+});
+
 

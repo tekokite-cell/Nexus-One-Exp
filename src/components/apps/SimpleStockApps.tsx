@@ -1,13 +1,13 @@
 import React from 'react';
-import { Mail, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { Locale } from '../../types';
 
 interface SimpleStockAppProps {
-  id: 'maps' | 'mail';
+  id: 'maps';
   locale: Locale;
 }
 
-export const SimpleStockApps: React.FC<SimpleStockAppProps> = ({ id, locale }) => {
+export const SimpleStockApps: React.FC<SimpleStockAppProps> = ({ id }) => {
   if (id === 'maps') {
     return (
       <div className="animate-app-open relative flex h-full w-full flex-col bg-[#dce4cf] text-[#222] overflow-hidden">
@@ -27,34 +27,6 @@ export const SimpleStockApps: React.FC<SimpleStockAppProps> = ({ id, locale }) =
             Googleplex · 2010
           </text>
         </svg>
-      </div>
-    );
-  }
-
-  if (id === 'mail') {
-    const mails = [
-      { from: 'Android Team', subject: 'Bienvenido a tu Nexus One', time: '09:15' },
-      { from: 'T-Mobile', subject: 'Plan 3G activo', time: 'Ayer' },
-    ];
-    return (
-      <div className="animate-app-open flex h-full w-full flex-col bg-white text-[#222]">
-        <div className="flex items-center gap-2 border-b border-black bg-gradient-to-b from-[#3d4047] to-[#23252a] px-3 py-2.5 text-white">
-          <Mail className="h-4 w-4" />
-          <span className="text-[13px] font-semibold">
-            {locale === 'es' ? 'Correo' : 'Email'}
-          </span>
-        </div>
-        <div className="flex-1 divide-y divide-[#ddd]">
-          {mails.map((m) => (
-            <div key={m.subject} className="px-3 py-3">
-              <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-semibold">{m.from}</span>
-                <span className="font-mono-tech text-[10px] text-[#666]">{m.time}</span>
-              </div>
-              <div className="mt-0.5 text-[12px] text-[#444]">{m.subject}</div>
-            </div>
-          ))}
-        </div>
       </div>
     );
   }

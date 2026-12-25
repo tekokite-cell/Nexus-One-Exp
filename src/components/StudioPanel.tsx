@@ -121,7 +121,8 @@ export const StudioPanel: React.FC<StudioPanelProps> = ({
     containerSize.width,
     containerSize.height,
     activeWp.naturalWidth,
-    activeWp.naturalHeight
+    activeWp.naturalHeight,
+    activeWp.zoom ?? 1
   );
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -227,7 +228,8 @@ export const StudioPanel: React.FC<StudioPanelProps> = ({
                 containerSize.width,
                 containerSize.height,
                 wp.naturalWidth,
-                wp.naturalHeight
+                wp.naturalHeight,
+                wp.zoom ?? 1
               );
               const sliceLeftPct =
                 (1 - wpParallax.viewportFraction) * wpParallax.progress * 100;

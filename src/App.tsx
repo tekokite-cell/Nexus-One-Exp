@@ -38,6 +38,7 @@ import { ClockApp } from './components/apps/ClockApp';
 import { GalleryApp } from './components/apps/GalleryApp';
 import { MusicApp } from './components/apps/MusicApp';
 import { MarketApp } from './components/apps/MarketApp';
+import { MailApp } from './components/apps/MailApp';
 import { SimpleStockApps } from './components/apps/SimpleStockApps';
 
 const STORAGE_KEY = 'nexus-one-eclair-state-v1';
@@ -104,6 +105,7 @@ export default function App() {
   const settingsBackHandlerRef = useRef<(() => boolean) | null>(null);
   const musicBackHandlerRef = useRef<(() => boolean) | null>(null);
   const marketBackHandlerRef = useRef<(() => boolean) | null>(null);
+  const mailBackHandlerRef = useRef<(() => boolean) | null>(null);
   const screenRef = useRef<HTMLDivElement>(null);
   const [screenSize, setScreenSize] = useState({ width: 342, height: 568 });
 
@@ -275,6 +277,7 @@ export default function App() {
       else if (activeApp === 'settings' && settingsBackHandlerRef.current?.()) return;
       else if (activeApp === 'music' && musicBackHandlerRef.current?.()) return;
       else if (activeApp === 'market' && marketBackHandlerRef.current?.()) return;
+      else if (activeApp === 'mail' && mailBackHandlerRef.current?.()) return;
       else if (activeApp === 'messaging' && activeThreadId) setActiveThreadId(null);
       else if (activeApp) setActiveApp(null);
       else if (drawerOpen) setDrawerOpen(false);
@@ -656,8 +659,14 @@ export default function App() {
                         backHandlerRef={marketBackHandlerRef}
                       />
                     )}
-                    {(activeApp === 'maps' || activeApp === 'mail') && (
-                      <SimpleStockApps id={activeApp} locale={settings.locale} />
+                    {activeApp === 'mail' && (
+                      <MailApp
+                        locale={settings.locale}
+                        backHandlerRef={mailBackHandlerRef}
+                      />
+                    )}
+                    {activeApp === 'maps' && (
+                      <SimpleStockApps id="maps" locale={settings.locale} />
                     )}
                   </div>
                 ) : (

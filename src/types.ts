@@ -48,8 +48,10 @@ export interface WallpaperConfig {
   name: Record<Locale, string>;
   subtitle: Record<Locale, string>;
   src: string;
+  videoSrc?: string;
   naturalWidth: number;
   naturalHeight: number;
+  zoom?: number;
   liveEffect: 'nexus' | 'grass' | 'vumeter';
   accentHex: string;
 }

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { WallpaperConfig } from '../types';
 import { calculateParallaxOffset, TOTAL_HOME_SCREENS } from '../utils/nexusLogic';
 
@@ -42,6 +42,8 @@ export const WallpaperLayer: React.FC<WallpaperLayerProps> = ({
   containerHeight,
   dimmed = false,
 }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   const parallax = useMemo(
     () =>
       calculateParallaxOffset(
@@ -50,10 +52,24 @@ export const WallpaperLayer: React.FC<WallpaperLayerProps> = ({
         containerWidth,
         containerHeight,
         wallpaper.naturalWidth,
-        wallpaper.naturalHeight
+        wallpaper.naturalHeight,
+        wallpaper.zoom ?? 1
       ),
     [screenOffset, containerWidth, containerHeight, wallpaper]
   );
+
+  // Respect the "Animación de fondo en vivo" toggle smoothly for video wallpapers
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || !wallpaper.videoSrc) return;
+    if (liveEnabled) {
+      vid.play().catch(() => {
+        // Ignore autoplay restrictions gracefully
+      });
+    } else {
+      vid.pause();
+    }
+  }, [liveEnabled, wallpaper.videoSrc]);
 
   return (
     <div
@@ -61,27 +77,43 @@ export const WallpaperLayer: React.FC<WallpaperLayerProps> = ({
       data-testid="wallpaper-layer"
       data-wallpaper-id={wallpaper.id}
       data-translate-x={parallax.translateX}
+      data-translate-y={parallax.translateY}
     >
-      {/* Moving horizontal wallpaper strip */}
+      {/* Moving horizontal wallpaper strip (zoomed when wallpaper.zoom > 1 for full parallax travel) */}
       <div
         className="absolute top-0 left-0 will-change-transform"
         style={{
           width: `${parallax.renderedWidth}px`,
           height: `${parallax.renderedHeight}px`,
-          transform: `translate3d(${parallax.translateX}px, 0, 0)`,
+          transform: `translate3d(${parallax.translateX}px, ${parallax.translateY}px, 0)`,
           transition: isDragging ? 'none' : 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
-        <img
-          src={wallpaper.src}
-          alt={wallpaper.name.es}
-          draggable={false}
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-fill select-none"
-        />
+        {wallpaper.videoSrc ? (
+          <video
+            ref={videoRef}
+            src={wallpaper.videoSrc}
+            poster={wallpaper.src}
+            autoPlay={liveEnabled}
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label={wallpaper.name.es}
+            className="h-full w-full object-cover select-none"
+          />
+        ) : (
+          <img
+            src={wallpaper.src}
+            alt={wallpaper.name.es}
+            draggable={false}
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-fill select-none"
+          />
+        )}
 
-        {/* Subtle Android 2.1 Live Wallpaper overlays */}
-        {liveEnabled && wallpaper.liveEffect === 'nexus' && (
+        {/* Fallback synthetic live trails only if no real videoSrc is attached */}
+        {liveEnabled && wallpaper.liveEffect === 'nexus' && !wallpaper.videoSrc && (
           <div className="absolute inset-0 overflow-hidden mix-blend-screen">
             {NEXUS_TRAILS.map((t, i) =>
               t.dir === 'h' ? (

@@ -13,12 +13,14 @@ export function calculateParallaxOffset(
   containerWidth: number,
   containerHeight: number,
   imageNaturalWidth: number,
-  imageNaturalHeight: number
+  imageNaturalHeight: number,
+  zoom = 1
 ): {
   renderedWidth: number;
   renderedHeight: number;
   maxScroll: number;
   translateX: number;
+  translateY: number;
   progress: number;
   viewportFraction: number;
 } {
@@ -28,11 +30,13 @@ export function calculateParallaxOffset(
 
   const safeImgH = Math.max(1, imageNaturalHeight);
   const safeImgW = Math.max(1, imageNaturalWidth);
-  const scale = containerHeight / safeImgH;
-  const renderedWidth = Math.max(containerWidth, safeImgW * scale);
-  const renderedHeight = containerHeight;
+  const safeZoom = Math.max(1, Number.isFinite(zoom) ? zoom : 1);
+  const baseScale = containerHeight / safeImgH;
+  const renderedHeight = containerHeight * safeZoom;
+  const renderedWidth = Math.max(containerWidth * safeZoom, safeImgW * baseScale * safeZoom);
   const maxScroll = Math.max(0, renderedWidth - containerWidth);
   const translateX = -progress * maxScroll;
+  const translateY = -Math.max(0, renderedHeight - containerHeight) / 2;
   const viewportFraction = Math.min(1, containerWidth / renderedWidth);
 
   return {
@@ -40,6 +44,7 @@ export function calculateParallaxOffset(
     renderedHeight: Number(renderedHeight.toFixed(2)),
     maxScroll: Number(maxScroll.toFixed(2)),
     translateX: Number(translateX.toFixed(2)),
+    translateY: Number(translateY.toFixed(2)),
     progress: Number(progress.toFixed(4)),
     viewportFraction: Number(viewportFraction.toFixed(4)),
   };
@@ -184,3 +189,27 @@ export function filterMarketByDeveloper<T extends Pick<MarketFilterable, 'develo
   if (!target) return apps;
   return apps.filter((app) => app.developer.toLowerCase() === target);
 }
+
+export function countUnreadEmails<T extends { unread: boolean; archived: boolean }>(
+  threads: T[]
+): number {
+  return threads.filter((t) => !t.archived && t.unread).length;
+}
+
+export function getVisibleInboxThreads<T extends { archived: boolean }>(
+  threads: T[]
+): T[] {
+  return threads.filter((t) => !t.archived);
+}
+
+export function formatEmailReplySubject(
+  subject: string,
+  mode: 'reply' | 'replyAll' | 'forward'
+): string {
+  const clean = subject.trim();
+  if (mode === 'forward') {
+    return /^fwd:/i.test(clean) ? clean : `Fwd: ${clean}`;
+  }
+  return /^re:/i.test(clean) ? clean : `Re: ${clean}`;
+}
+

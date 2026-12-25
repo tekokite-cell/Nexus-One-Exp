@@ -71,6 +71,12 @@ export const MARKET_ASSETS = {
   searchIcon: '/assets/aistudio/Screenshot_20261225_010036_Chrome_af4c87dc.png',
 };
 
+export const MAIL_ASSETS = {
+  reply: '/assets/aistudio/Screenshot_20261225_031907_Chrome_869f0969.png',
+  replyAll: '/assets/aistudio/Screenshot_20261225_031926_Chrome_041f867a.png',
+  forward: '/assets/aistudio/Screenshot_20261225_031941_Chrome_317388d3.png',
+};
+
 export interface MusicTrack {
   id: string;
   title: string;
@@ -165,10 +171,15 @@ export const WALLPAPERS: WallpaperConfig[] = [
   {
     id: 'nexus',
     name: { es: 'Nexus', en: 'Nexus' },
-    subtitle: { es: 'Fondo animado de partículas · Eclair', en: 'Animated light trails · Eclair' },
-    src: '/assets/aistudio/imagen_13ed4792.png',
-    naturalWidth: 1000,
-    naturalHeight: 629,
+    subtitle: {
+      es: 'Fondo animado · Bucle continuo',
+      en: 'Animated live wallpaper · Seamless loop',
+    },
+    src: '/assets/aistudio/nexus_live_poster.jpg',
+    videoSrc: '/assets/aistudio/nexus_live_boomerang.mp4',
+    naturalWidth: 450,
+    naturalHeight: 636,
+    zoom: 1.55,
     liveEffect: 'nexus',
     accentHex: '#7fb800',
   },
