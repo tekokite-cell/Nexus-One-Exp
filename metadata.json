@@ -1,0 +1,6 @@
+{
+  "name": "Nexus One Experience",
+  "description": "Simulador fiel del Google Nexus One con Android 2.1 Eclair de fábrica, fondos con desplazamiento parallax, animaciones fluidas y sonidos del sistema.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
