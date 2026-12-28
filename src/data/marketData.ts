@@ -209,12 +209,12 @@ const RAW_MARKET_ENTRIES: Array<Omit<MarketAppEntry, 'name' | 'iconSrc' | 'iconK
     version: '2.1.0',
     sizeMb: '2.4 MB',
     tagline: {
-      es: 'Fondos animados con efecto parallax.',
-      en: 'Live wallpapers with smooth parallax.',
+      es: 'Álbumes en 3D y fondos animados.',
+      en: '3D albums and live wallpapers.',
     },
     description: {
-      es: 'Elige entre los fondos animados clásicos de Nexus One: Nexus, Hierba y Vúmetro.',
-      en: 'Choose from the classic Nexus One live wallpapers: Nexus, Grass, and VU Meter.',
+      es: 'Explora tus fotos y aplica los fondos animados clásicos de Nexus One: Nexus, Hierba y Vúmetro.',
+      en: 'Browse your photos and apply the classic Nexus One live wallpapers: Nexus, Grass, and VU Meter.',
     },
   },
   {

@@ -213,3 +213,9 @@ export function formatEmailReplySubject(
   return /^re:/i.test(clean) ? clean : `Re: ${clean}`;
 }
 
+export function stepGalleryIndex(current: number, delta: number, total: number): number {
+  if (total <= 0) return 0;
+  return (((current + delta) % total) + total) % total;
+}
+
+

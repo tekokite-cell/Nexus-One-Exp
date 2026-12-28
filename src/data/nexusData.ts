@@ -248,9 +248,10 @@ export const APPS: AppDefinition[] = [
   },
   {
     id: 'gallery',
-    label: { es: 'Fondos', en: 'Wallpapers' },
-    iconKind: 'svg',
-    accentColor: '#6ea84f',
+    label: { es: 'Galería', en: 'Gallery' },
+    iconSrc: '/assets/aistudio/Android-gallery_ecdd5eb3.webp',
+    iconKind: 'image',
+    accentColor: '#d49a1a',
     showInDrawer: true,
   },
   {

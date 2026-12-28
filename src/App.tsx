@@ -106,6 +106,7 @@ export default function App() {
   const musicBackHandlerRef = useRef<(() => boolean) | null>(null);
   const marketBackHandlerRef = useRef<(() => boolean) | null>(null);
   const mailBackHandlerRef = useRef<(() => boolean) | null>(null);
+  const galleryBackHandlerRef = useRef<(() => boolean) | null>(null);
   const screenRef = useRef<HTMLDivElement>(null);
   const [screenSize, setScreenSize] = useState({ width: 342, height: 568 });
 
@@ -278,6 +279,7 @@ export default function App() {
       else if (activeApp === 'music' && musicBackHandlerRef.current?.()) return;
       else if (activeApp === 'market' && marketBackHandlerRef.current?.()) return;
       else if (activeApp === 'mail' && mailBackHandlerRef.current?.()) return;
+      else if (activeApp === 'gallery' && galleryBackHandlerRef.current?.()) return;
       else if (activeApp === 'messaging' && activeThreadId) setActiveThreadId(null);
       else if (activeApp) setActiveApp(null);
       else if (drawerOpen) setDrawerOpen(false);
@@ -642,6 +644,7 @@ export default function App() {
                         activeWallpaperId={wallpaperId}
                         onSelectWallpaper={(id) => setWallpaperId(id)}
                         onDone={() => setActiveApp(null)}
+                        backHandlerRef={galleryBackHandlerRef}
                       />
                     )}
                     {activeApp === 'music' && (

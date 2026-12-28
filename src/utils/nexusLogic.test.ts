@@ -15,6 +15,7 @@ import {
   countUnreadEmails,
   getVisibleInboxThreads,
   formatEmailReplySubject,
+  stepGalleryIndex,
 } from './nexusLogic';
 
 test('calculateParallaxOffset maps 5 home screens smoothly across Grass 960x800 wallpaper', () => {
@@ -163,5 +164,14 @@ test('email helpers count unread threads, exclude archived, and format reply sub
   assert.equal(formatEmailReplySubject('Slides', 'forward'), 'Fwd: Slides');
   assert.equal(formatEmailReplySubject('Fwd: Slides', 'forward'), 'Fwd: Slides');
 });
+
+test('stepGalleryIndex wraps cleanly forward and backward across album photos', () => {
+  assert.equal(stepGalleryIndex(0, -1, 2), 1);
+  assert.equal(stepGalleryIndex(1, 1, 2), 0);
+  assert.equal(stepGalleryIndex(0, 1, 3), 1);
+  assert.equal(stepGalleryIndex(0, -1, 3), 2);
+  assert.equal(stepGalleryIndex(0, 1, 0), 0);
+});
+
 
 
